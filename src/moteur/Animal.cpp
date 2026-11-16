@@ -6,7 +6,10 @@ namespace eco {
 
 Animal::Animal(Position pos, int energie) : Organisme(pos), m_energie(energie) {}
 
-void Animal::agir(Monde& /*monde*/) {
+void Animal::agir(Monde& monde) {
+
+    vieillir();
+    
     // TODO (A) : vieillir -> manger -> se déplacer -> se reproduire
 }
 
@@ -15,7 +18,7 @@ int Animal::energie() const { return m_energie; }
 void Animal::gagnerEnergie(int quantite) { m_energie += quantite; }
 
 void Animal::perdreEnergie(int quantite) {
-    
+
     m_energie -= quantite;
 }
 
