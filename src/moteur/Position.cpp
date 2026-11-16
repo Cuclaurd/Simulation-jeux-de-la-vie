@@ -15,7 +15,8 @@ bool Position::operator!=(const Position& autre) const {
 }
 
 std::ostream& operator<<(std::ostream& os, const Position& p) {
-    return os << '(' << p.x << ", " << p.y << ')';
+    os << '(' << p.x << ", " << p.y << ')';
+    return os;
 }
 
 } // namespace eco

@@ -1,3 +1,5 @@
+
+
 #pragma once
 
 #include <ostream>
@@ -5,12 +7,18 @@
 #include "eco/Espece.hpp"
 #include "eco/Position.hpp"
 
+/**
+ * @brief Classe représentant un organisme dans l'écosystème. 
+ * Le constructeur prend en paramètre la position initiale de l'organisme.
+ * 
+ * Il contient également des méthodes pour acceder au position, l'âge et 
+ * l'état de vie de l'organisme, ainsi que pour le marquer comme mort, vieillir, 
+ * changer sa position et afficher ses informations dans un flux de sortie.
+ */
+
 namespace eco {
 
 class Monde;
-
-// Tout ce qui vit sur la grille. Classe abstraite.
-// Responsable : A
 class Organisme {
 public:
     explicit Organisme(Position pos);
@@ -24,7 +32,8 @@ public:
     bool estVivant() const;
     void mourir();  // marque seulement l'organisme mort (supprimé en fin de tour)
 
-    friend std::ostream& operator<<(std::ostream& os, const Organisme& o);
+    friend std::ostream& operator<<(std::ostream& os, const Organisme& o); // friend permet d'accéder aux membres privés de la classe 
+                                                                            //Organisme pour afficher ses informations dans un flux de sortie.
 
 protected:
     void vieillir();

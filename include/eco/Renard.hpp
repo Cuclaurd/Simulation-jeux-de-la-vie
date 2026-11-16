@@ -1,11 +1,11 @@
-#pragma once
-
-#include "eco/Animal.hpp"
-
 /**
  * @brief Classe représentant un renard dans l'écosystème dans eco.
  * On utilise override pour redéfinir les méthodes de la classe Animal et const pour indiquer que certaines méthodes ne modifient pas l'état de l'objet (position, énergie, etc.).
  */ 
+
+#pragma once
+
+#include "eco/Animal.hpp"
 namespace eco {
 class Renard : public Animal {
 public:

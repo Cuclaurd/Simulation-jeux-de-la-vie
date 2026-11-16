@@ -15,7 +15,7 @@ int Animal::energie() const { return m_energie; }
 void Animal::gagnerEnergie(int quantite) { m_energie += quantite; }
 
 void Animal::perdreEnergie(int quantite) {
-    // TODO (A) : mourir si l'énergie tombe à 0
+    
     m_energie -= quantite;
 }
 
