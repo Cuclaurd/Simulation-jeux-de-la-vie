@@ -2,17 +2,19 @@
 
 #include "eco/Animal.hpp"
 
+/**
+ * @brief Classe représentant un renard dans l'écosystème dans eco.
+ * On utilise override pour redéfinir les méthodes de la classe Animal et const pour indiquer que certaines méthodes ne modifient pas l'état de l'objet (position, énergie, etc.).
+ */ 
 namespace eco {
-
-// Responsable : A
 class Renard : public Animal {
 public:
     Renard(Position pos, int energie);
-    ~Renard() override;  // décrémente nb
+    ~Renard() override; 
 
     Espece espece() const override;
     bool peutManger(const Organisme& cible) const override;
-    Animal* creerPetit(Position pos) const override;
+    Animal* creerPetit(Position pos) const override; 
 
     static int effectif();
 
