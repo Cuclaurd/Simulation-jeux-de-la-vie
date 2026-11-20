@@ -12,8 +12,14 @@ namespace eco {
 template <typename T>
 class Grid {
 public:
-    Grid(int /*largeur*/, int /*hauteur*/, const T& /*valeurInitiale*/ = T()) {
-        // TODO (A) : initialiser les dimensions et remplir m_cases
+    Grid(int largeur, int hauteur, const T& valeurInitiale) {
+        for (int y = 0; y < hauteur; ++y) {
+            for (int x = 0; x < largeur; ++x) {
+                m_cases.push_back(valeurInitiale);
+            }
+        }
+        m_largeur = largeur;
+        m_hauteur = hauteur;
     }
 
     int largeur() const { return m_largeur; }
@@ -21,7 +27,14 @@ public:
 
     // Ramène une position quelconque dans la grille (gestion du tore).
     Position normaliser(Position p) const {
-        // TODO (A)
+        p.x %= m_largeur;
+        p.y %= m_hauteur;
+        if (p.x < 0) {
+            p.x += m_largeur;
+        }
+        if (p.y < 0) {
+            p.y += m_hauteur;
+        }
         return p;
     }
 
@@ -37,9 +50,19 @@ public:
     const T& operator()(Position p) const { return (*this)(p.x, p.y); }
 
     // Les 8 cases voisines (déjà normalisées).
-    std::vector<Position> voisins(Position /*p*/) const {
-        // TODO (A)
-        return {};
+    std::vector<Position> voisins(Position p) const {
+        std::vector<Position> positions;
+
+        positions.push_back({p.x - 1, p.y - 1});
+        positions.push_back({p.x,     p.y - 1});
+        positions.push_back({p.x + 1, p.y - 1});
+        positions.push_back({p.x - 1, p.y});
+        positions.push_back({p.x + 1, p.y});
+        positions.push_back({p.x - 1, p.y + 1});
+        positions.push_back({p.x,     p.y + 1});
+        positions.push_back({p.x + 1, p.y + 1});
+
+        return positions;
     }
 
 private:

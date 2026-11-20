@@ -1,5 +1,8 @@
 #include "eco/Animal.hpp"
 
+#include <vector>
+
+#include "eco/Hasard.hpp"
 #include "eco/Monde.hpp"
 
 namespace eco {
@@ -7,10 +10,90 @@ namespace eco {
 Animal::Animal(Position pos, int energie) : Organisme(pos), m_energie(energie) {}
 
 void Animal::agir(Monde& monde) {
-
     vieillir();
-    
-    // TODO (A) : vieillir -> manger -> se déplacer -> se reproduire
+    perdreEnergie(1);
+
+    int ageMax;
+    int gain;
+    int seuilReproduction;
+    double probabiliteReproduction;
+
+    if (espece() == Espece::LAPIN) {
+        ageMax = monde.config().get<int>("lapin.ageMax");
+        gain = monde.config().get<int>("lapin.gain");
+        seuilReproduction = monde.config().get<int>("lapin.seuilRepro");
+        probabiliteReproduction = monde.config().get<double>("lapin.probaRepro");
+    } else {
+        ageMax = monde.config().get<int>("renard.ageMax");
+        gain = monde.config().get<int>("renard.gain");
+        seuilReproduction = monde.config().get<int>("renard.seuilRepro");
+        probabiliteReproduction = monde.config().get<double>("renard.probaRepro");
+    }
+
+    const auto voisins = monde.animaux().voisins(position());
+
+    if (m_energie <= 0 || age() > ageMax) {
+        mourir();
+        return;
+    }
+
+    std::vector<Position> nourriture;
+    for (const Position& voisin : voisins) {
+        Organisme* cible = monde.animaux()(voisin);
+        if (cible == nullptr) {
+            cible = monde.sol()(voisin);
+        }
+        if (cible != nullptr && cible->estVivant() && peutManger(*cible)) {
+            nourriture.push_back(voisin);
+        }
+    }
+
+    Position destination = position();
+    if (!nourriture.empty()) {
+        destination = nourriture[static_cast<std::size_t>(
+            Hasard::get().entier(0, static_cast<int>(nourriture.size()) - 1))];
+        Animal* proie = monde.animaux()(destination);
+        if (proie != nullptr) {
+            proie->mourir();
+            monde.animaux()(destination) = nullptr;
+        } else {
+            delete monde.sol()(destination);
+            monde.sol()(destination) = nullptr;
+        }
+        gagnerEnergie(gain);
+    } else {
+        std::vector<Position> libres;
+        for (const Position& voisin : voisins) {
+            if (monde.animaux()(voisin) == nullptr) {
+                libres.push_back(voisin);
+            }
+        }
+        if (!libres.empty()) {
+            destination = libres[static_cast<std::size_t>(
+                Hasard::get().entier(0, static_cast<int>(libres.size()) - 1))];
+        }
+    }
+
+    monde.animaux()(position()) = nullptr;
+    setPosition(destination);
+    monde.animaux()(position()) = this;
+
+    if (m_energie >= seuilReproduction &&
+        Hasard::get().proba(probabiliteReproduction)) {
+        std::vector<Position> libres;
+        for (const Position& voisin : monde.animaux().voisins(position())) {
+            if (monde.animaux()(voisin) == nullptr) {
+                libres.push_back(voisin);
+            }
+        }
+        if (!libres.empty()) {
+            const Position place = libres[static_cast<std::size_t>(
+                Hasard::get().entier(0, static_cast<int>(libres.size()) - 1))];
+            Animal* petit = creerPetit(place);
+            monde.animaux()(place) = petit;
+            monde.ajouterNaissance(petit);
+        }
+    }
 }
 
 int Animal::energie() const { return m_energie; }
@@ -18,7 +101,6 @@ int Animal::energie() const { return m_energie; }
 void Animal::gagnerEnergie(int quantite) { m_energie += quantite; }
 
 void Animal::perdreEnergie(int quantite) {
-
     m_energie -= quantite;
 }
 

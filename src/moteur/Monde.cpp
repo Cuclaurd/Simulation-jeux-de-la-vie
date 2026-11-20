@@ -8,7 +8,11 @@ Monde::Monde(const Config& config)
       m_animaux(config.get<int>("grille.largeur"), config.get<int>("grille.hauteur"), nullptr) {}
 
 Monde::~Monde() {
-    // TODO (A) : delete de toute l'herbe, des animaux et des naissances
+    for (auto& ligne : m_sol) {
+        for (auto& herbe : ligne) {
+            delete herbe;
+        }
+    }
 }
 
 void Monde::peupler() {
@@ -27,9 +31,11 @@ void Monde::tour() {
 
 int Monde::numeroTour() const { return m_tour; }
 
-int Monde::effectif(Espece /*e*/) const {
-    // TODO (A)
-    return 0;
+int Monde::effectif(Espece e) const {
+    int effectif = 0;
+    effectif += (Lapin::effectif();
+    effectif += (Renard::effectif();
+    return effectif;
 }
 
 const Grid<Herbe*>& Monde::sol() const { return m_sol; }
