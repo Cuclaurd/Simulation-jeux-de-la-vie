@@ -2,11 +2,12 @@
 
 namespace eco {
 
+// Le préfixe est ajouté ici, dans le message stocké par runtime_error :
+// il vit aussi longtemps que l'exception, donc what() peut le renvoyer sans risque.
 ConfigException::ConfigException(const std::string& message)
-    : std::runtime_error(message) {}
+    : std::runtime_error("Erreur de configuration : " + message) {}
 
 const char* ConfigException::what() const noexcept {
-    // TODO (B) : préfixer le message, par ex. "Erreur de configuration : ..."
     return std::runtime_error::what();
 }
 

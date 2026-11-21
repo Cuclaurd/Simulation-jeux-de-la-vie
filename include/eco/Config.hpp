@@ -22,9 +22,12 @@ public:
 
     // Lance ConfigException si la clé est absente.
     template <typename T>
-    T get(const std::string& /*cle*/) const {
-        // TODO (B)
-        return T{};
+    T get(const std::string& cle) const {
+        auto it = m_valeurs.find(cle);
+        if (it == m_valeurs.end()) {
+            throw ConfigException("clé absente : " + cle);
+        }
+        return static_cast<T>(it->second);  // la map stocke des double
     }
 
 private:
