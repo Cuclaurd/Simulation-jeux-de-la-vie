@@ -1,27 +1,67 @@
 #include "eco/Statistiques.hpp"
 
+#include <fstream>
+#include <stdexcept>
+
 #include "eco/Monde.hpp"
 
 namespace eco {
 
-// TODO (B) : tout le fichier
+namespace {
 
-void Statistiques::enregistrer(const Monde& /*monde*/) {
-    // ajouter monde.effectif(e) à m_historique[e] pour chaque espèce
+// Les trois espèces, dans l'ordre des colonnes du CSV
+const Espece ESPECES[] = {Espece::HERBE, Espece::LAPIN, Espece::RENARD};
+
+} // namespace
+
+// Ajoute l'effectif actuel de chaque espèce au bout de son historique
+void Statistiques::enregistrer(const Monde& monde) {
+    for (Espece e : ESPECES) {
+        m_historique[e].push_back(monde.effectif(e));
+    }
 }
 
-const std::vector<int>& Statistiques::historique(Espece /*e*/) const {
-    // PROVISOIRE : il faut bien renvoyer une référence vers quelque chose
+// Renvoie tout l'historique d'une espèce (vide si rien n'a été enregistré)
+const std::vector<int>& Statistiques::historique(Espece e) const {
+    // static : ce vector existe jusqu'à la fin du programme,
+    // on peut donc renvoyer une référence vers lui sans danger
     static const std::vector<int> vide;
-    return vide;
+
+    auto it = m_historique.find(e);  // find() et pas [] : la fonction est const
+    if (it == m_historique.end()) return vide;
+    return it->second;
 }
 
-int Statistiques::dernier(Espece /*e*/) const { return 0; }
+// Renvoie l'effectif au dernier tour enregistré (0 si aucun)
+int Statistiques::dernier(Espece e) const {
+    const std::vector<int>& h = historique(e);
+    if (h.empty()) return 0;  // back() sur un vector vide = comportement indéfini
+    return h.back();
+}
 
-int Statistiques::nbTours() const { return 0; }
+// Nombre de tours enregistrés (toutes les espèces ont la même longueur)
+int Statistiques::nbTours() const {
+    return static_cast<int>(historique(Espece::HERBE).size());
+}
 
-void Statistiques::exporterCSV(const std::string& /*fichier*/) const {
-    // en-tête "tour,herbe,lapin,renard" puis une ligne par tour
+// Écrit "tour,herbe,lapin,renard" puis une ligne par tour
+void Statistiques::exporterCSV(const std::string& fichier) const {
+    std::ofstream out(fichier);
+    if (!out) {
+        throw std::runtime_error("impossible d'écrire le fichier '" + fichier + "'");
+    }
+
+    // En-tête
+    out << "tour";
+    for (Espece e : ESPECES) out << ',' << nomEspece(e);
+    out << '\n';
+
+    // Une ligne par tour (numérotés à partir de 1)
+    for (int t = 0; t < nbTours(); ++t) {
+        out << t + 1;
+        for (Espece e : ESPECES) out << ',' << historique(e)[t];
+        out << '\n';
+    }
 }
 
 } // namespace eco
