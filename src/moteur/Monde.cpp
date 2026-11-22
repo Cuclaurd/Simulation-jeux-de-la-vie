@@ -138,8 +138,16 @@ int Monde::effectif(Espece e) const {
     int effectif = 0;
     if (e == Espece::LAPIN) {
         effectif = Lapin::effectif();
-    } if (e == Espece::RENARD) {
+    } else if (e == Espece::RENARD) {
         effectif = Renard::effectif();
+    } else if (e == Espece::HERBE) {
+        for (int y = 0; y < m_sol.hauteur(); ++y) {
+            for (int x = 0; x < m_sol.largeur(); ++x) {
+                if (m_sol(x, y) != nullptr) {
+                    ++effectif;
+                }
+            }
+        }
     }
         
     return effectif;

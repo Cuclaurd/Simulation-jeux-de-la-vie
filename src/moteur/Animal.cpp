@@ -38,6 +38,7 @@ void Animal::agir(Monde& monde) {
     }
 
     std::vector<Position> nourriture;
+    bool aMange = false;
     for (const Position& voisin : voisins) {
         Organisme* cible = monde.animaux()(voisin);
         if (cible == nullptr) {
@@ -60,6 +61,7 @@ void Animal::agir(Monde& monde) {
             delete monde.sol()(destination);
             monde.sol()(destination) = nullptr;
         }
+        aMange = true;
         gagnerEnergie(gain);
     } else {
         std::vector<Position> libres;
@@ -78,7 +80,8 @@ void Animal::agir(Monde& monde) {
     setPosition(destination);
     monde.animaux()(position()) = this;
 
-    if (m_energie >= seuilReproduction &&
+    if (aMange &&
+        m_energie >= seuilReproduction &&
         Hasard::get().proba(probabiliteReproduction)) {
         std::vector<Position> libres;
         for (const Position& voisin : monde.animaux().voisins(position())) {
