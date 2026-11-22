@@ -30,6 +30,6 @@ Animal* Renard::creerPetit(Position pos) const {
     return new Renard(pos, energie());  
  }
 
-int Renard::effectif() { return 0; }
+int Renard::effectif() { return nb; }
 
 } // namespace eco          

@@ -39,11 +39,15 @@ public:
     }
 
     T& operator()(int x, int y) {
-        // TODO (A) : appliquer le tore, puis indexer m_cases
+        Position p = normaliser(Position{x, y});
+        x = p.x;
+        y = p.y;
         return m_cases[static_cast<std::size_t>(y * m_largeur + x)];
     }
     const T& operator()(int x, int y) const {
-        // TODO (A)
+        Position p = normaliser(Position{x, y});
+        x = p.x;
+        y = p.y;
         return m_cases[static_cast<std::size_t>(y * m_largeur + x)];
     }
     T& operator()(Position p) { return (*this)(p.x, p.y); }
@@ -53,14 +57,14 @@ public:
     std::vector<Position> voisins(Position p) const {
         std::vector<Position> positions;
 
-        positions.push_back({p.x - 1, p.y - 1});
-        positions.push_back({p.x,     p.y - 1});
-        positions.push_back({p.x + 1, p.y - 1});
-        positions.push_back({p.x - 1, p.y});
-        positions.push_back({p.x + 1, p.y});
-        positions.push_back({p.x - 1, p.y + 1});
-        positions.push_back({p.x,     p.y + 1});
-        positions.push_back({p.x + 1, p.y + 1});
+        positions.push_back(normaliser({p.x - 1, p.y - 1}));
+        positions.push_back(normaliser({p.x,     p.y - 1}));
+        positions.push_back(normaliser({p.x + 1, p.y - 1}));
+        positions.push_back(normaliser({p.x - 1, p.y}));
+        positions.push_back(normaliser({p.x + 1, p.y}));
+        positions.push_back(normaliser({p.x - 1, p.y + 1}));
+        positions.push_back(normaliser({p.x,     p.y + 1}));
+        positions.push_back(normaliser({p.x + 1, p.y + 1}));
 
         return positions;
     }
