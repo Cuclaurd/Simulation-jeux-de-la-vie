@@ -23,7 +23,9 @@ int main(int argc, char* argv[]) {
     monde.peupler();
 
     eco::Statistiques stats;
-    eco::AfficheurTerminal afficheur;
+    // Pause entre deux tours en ms (clé facultative, 80 par défaut)
+    const int pauseMs = config.contient("affichage.pause") ? config.get<int>("affichage.pause") : 80;
+    eco::AfficheurTerminal afficheur(pauseMs);
 
     const int tours = config.get<int>("tours");
     for (int t = 0; t < tours; ++t) {

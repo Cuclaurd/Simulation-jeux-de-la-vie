@@ -13,6 +13,7 @@ public:
 
 private:
     int m_pauseMs;
+    bool m_premierAffichage = true;  // l'écran n'est effacé qu'au premier appel
 };
 
 } // namespace eco
