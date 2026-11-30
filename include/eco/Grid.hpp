@@ -6,9 +6,6 @@
 
 namespace eco {
 
-// Grille 2D générique en tore : (largeur, y) == (0, y), (-1, y) == (largeur-1, y).
-// Template : tout le code reste dans ce .hpp.
-// Responsable : A
 template <typename T>
 class Grid {
 public:

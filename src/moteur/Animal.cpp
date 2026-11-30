@@ -18,6 +18,8 @@ void Animal::agir(Monde& monde) {
     int seuilReproduction;
     double probabiliteReproduction;
 
+    //Instantiation des variables en fonction de l'espèce de l'animal
+
     if (espece() == Espece::LAPIN) {
         ageMax = monde.config().get<int>("lapin.ageMax");
         gain = monde.config().get<int>("lapin.gain");
@@ -30,16 +32,20 @@ void Animal::agir(Monde& monde) {
         probabiliteReproduction = monde.config().get<double>("renard.probaRepro");
     }
 
+    // Récupération des positions des voisins de l'animal
     const auto voisins = monde.animaux().voisins(position());
 
+    // Vérification de la condition de mort de l'animal
     if (m_energie <= 0 || age() > ageMax) {
         mourir();
         return;
     }
 
+    // Vérification de la présence de nourriture dans les cases voisines
     std::vector<Position> nourriture;
     bool aMange = false;
-    for (const Position& voisin : voisins) {
+    for (std::size_t i = 0; i < voisins.size(); ++i) {
+        const Position& voisin = voisins[i];
         Organisme* cible = monde.animaux()(voisin);
         if (cible == nullptr) {
             cible = monde.sol()(voisin);
@@ -49,6 +55,7 @@ void Animal::agir(Monde& monde) {
         }
     }
 
+    // Détermination de la destination de l'animal : soit il mange, soit il se déplace vers une case libre
     Position destination = position();
     if (!nourriture.empty()) {
         destination = nourriture[static_cast<std::size_t>(
@@ -65,7 +72,8 @@ void Animal::agir(Monde& monde) {
         gagnerEnergie(gain);
     } else {
         std::vector<Position> libres;
-        for (const Position& voisin : voisins) {
+        for (std::size_t i = 0; i < voisins.size(); ++i) {
+            const Position& voisin = voisins[i];
             if (monde.animaux()(voisin) == nullptr) {
                 libres.push_back(voisin);
             }
@@ -75,16 +83,21 @@ void Animal::agir(Monde& monde) {
                 Hasard::get().entier(0, static_cast<int>(libres.size()) - 1))];
         }
     }
+    // Déplacement de l'animal vers la destination choisie
 
     monde.animaux()(position()) = nullptr;
     setPosition(destination);
     monde.animaux()(position()) = this;
 
+    // Vérification de la possibilité de reproduction après le déplacement et l'alimentation
     if (aMange &&
         m_energie >= seuilReproduction &&
         Hasard::get().proba(probabiliteReproduction)) {
         std::vector<Position> libres;
-        for (const Position& voisin : monde.animaux().voisins(position())) {
+        const std::vector<Position> voisinsActuels =
+            monde.animaux().voisins(position());
+        for (std::size_t i = 0; i < voisinsActuels.size(); ++i) {
+            const Position& voisin = voisinsActuels[i];
             if (monde.animaux()(voisin) == nullptr) {
                 libres.push_back(voisin);
             }
