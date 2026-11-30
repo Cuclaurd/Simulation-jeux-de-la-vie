@@ -1,3 +1,9 @@
+/**
+ * @brief Gère les organismes et les tours de simulation.
+ *
+ * Le monde peuple les grilles, fait agir les organismes, puis nettoie les
+ * morts et ajoute les naissances en fin de tour.
+ */
 #include <algorithm>
 
 #include "eco/Hasard.hpp"

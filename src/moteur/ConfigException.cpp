@@ -1,3 +1,8 @@
+/**
+ * @brief Implémente l'exception dédiée aux erreurs de configuration.
+ *
+ * Le message reçoit un préfixe explicite et reste accessible via what().
+ */
 #include "eco/ConfigException.hpp"
 
 namespace eco {

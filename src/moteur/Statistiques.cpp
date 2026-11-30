@@ -1,3 +1,9 @@
+/**
+ * @brief Enregistre et exporte l'évolution des populations.
+ *
+ * Les effectifs de chaque espèce sont conservés tour par tour et peuvent être
+ * écrits dans un fichier CSV.
+ */
 #include "eco/Statistiques.hpp"
 
 #include <fstream>

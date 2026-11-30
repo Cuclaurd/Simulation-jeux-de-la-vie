@@ -1,3 +1,9 @@
+/**
+ * @brief Implémente l'afficheur utilisant SFML.
+ *
+ * La classe crée une fenêtre pour l'affichage graphique. L'affichage du monde
+ * et des statistiques reste à compléter.
+ */
 #include "eco/AfficheurSFML.hpp"
 
 #include "eco/Monde.hpp"

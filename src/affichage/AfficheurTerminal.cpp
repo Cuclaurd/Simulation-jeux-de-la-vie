@@ -1,3 +1,9 @@
+/**
+ * @brief Implémente l'affichage de la simulation dans le terminal.
+ *
+ * L'afficheur conserve le délai entre deux rafraîchissements. Le dessin de la
+ * grille et la temporisation restent à compléter.
+ */
 #include "eco/AfficheurTerminal.hpp"
 
 #include "eco/Monde.hpp"

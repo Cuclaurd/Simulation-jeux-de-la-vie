@@ -1,3 +1,8 @@
+/**
+ * @brief Implémente les opérations sur les coordonnées d'une position.
+ *
+ * Les positions peuvent être additionnées, comparées et écrites dans un flux.
+ */
 #include "eco/Position.hpp"
 
 namespace eco {

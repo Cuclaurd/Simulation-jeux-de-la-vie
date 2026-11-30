@@ -1,3 +1,9 @@
+/**
+ * @brief Implémente le comportement commun aux animaux.
+ *
+ * Un animal vieillit, dépense de l'énergie, cherche de la nourriture, se
+ * déplace et peut se reproduire selon la configuration du monde.
+ */
 #include "eco/Animal.hpp"
 
 #include <vector>

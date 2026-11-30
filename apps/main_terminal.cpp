@@ -1,3 +1,9 @@
+/**
+ * @brief Point d'entrée de la simulation en mode terminal.
+ *
+ * Charge la configuration, initialise le monde, exécute les tours et exporte
+ * les statistiques.
+ */
 #include <iostream>
 
 #include "eco/AfficheurTerminal.hpp"

@@ -1,3 +1,9 @@
+/**
+ * @brief Implémente le chargement et l'accès à la configuration.
+ *
+ * Le fichier est lu sous forme de paires clé-valeur, puis les valeurs sont
+ * vérifiées avant d'être stockées.
+ */
 #include "eco/Config.hpp"
 
 #include <fstream>

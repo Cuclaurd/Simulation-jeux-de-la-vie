@@ -1,3 +1,9 @@
+/**
+ * @brief Implémente le générateur pseudo-aléatoire partagé du projet.
+ *
+ * Il permet de fixer une graine et de produire des entiers, des probabilités
+ * et le moteur utilisé pour mélanger les organismes.
+ */
 #include "eco/Hasard.hpp"
 
 #include <utility>
